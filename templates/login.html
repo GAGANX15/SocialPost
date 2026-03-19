@@ -1,17 +1,143 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Special Edition 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;600&amp;display=swap');
+        
+        body {
+            background: linear-gradient(135deg, #1a0033, #4a0033, #000000);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        
+        .input-focus {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .input-focus:focus {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+            border-color: #ec4899;
+        }
+        
+        .login-btn {
+            background: linear-gradient(to right, #ec4899, #a855f7);
+            transition: all 0.5s ease;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.7);
+        }
+        
+        .neon-text {
+            text-shadow: 
+                0 0 10px #ec4899,
+                0 0 20px #ec4899,
+                0 0 40px #a855f7;
+        }
+        
+        .sexy-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+            filter: blur(2px);
+        }
+    </style>
 </head>
-<body>
-    <span style="color: green;">
-    {{ message | default('') }}
-    </span>
-    <h1>Login</h1>
-    <form method="post" action="/login">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
-        <input type="submit" value="Login">
-    </form>
-   
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Sexy subtle background layer -->
+    <div class="sexy-bg"></div>
+    
+    <div class="glass-card w-full max-w-md mx-4 p-10 rounded-3xl">
+        <!-- Message -->
+        <span style="color: #22c55e; font-weight: 600; display: block; text-align: center; margin-bottom: 1rem;">
+            {{ message | default('') }}
+        </span>
+        
+        <h1 class="text-5xl font-bold text-white text-center mb-2 neon-text" style="font-family: 'Playfair Display', serif;">
+            Welcome Back, Baby 💋
+        </h1>
+        <p class="text-pink-300 text-center mb-8 text-sm tracking-widest">Enter &amp; let the magic begin...</p>
+        
+        <form method="post" action="/login" class="space-y-6">
+            <div>
+                <label for="username" class="block text-pink-200 text-sm font-medium mb-2">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    required
+                    class="input-focus w-full bg-white/10 border border-white/30 rounded-2xl px-6 py-4 text-white placeholder:text-white/50 focus:outline-none text-lg"
+                    placeholder="Your hot username...">
+            </div>
+            
+            <div>
+                <label for="password" class="block text-pink-200 text-sm font-medium mb-2">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required
+                    class="input-focus w-full bg-white/10 border border-white/30 rounded-2xl px-6 py-4 text-white placeholder:text-white/50 focus:outline-none text-lg"
+                    placeholder="••••••••">
+            </div>
+            
+            <div class="flex items-center justify-between text-xs">
+                <label class="flex items-center text-pink-300 cursor-pointer">
+                    <input type="checkbox" class="accent-pink-500 mr-2">
+                    Remember me
+                </label>
+                <a href="#" class="text-pink-400 hover:text-white transition">Forgot password? 😏</a>
+            </div>
+            
+            <button 
+                type="submit"
+                class="login-btn w-full py-5 rounded-2xl text-white text-xl font-semibold tracking-wider shadow-inner">
+                LOGIN NOW 🔥
+            </button>
+        </form>
+        
+        <div class="mt-8 text-center">
+            <p class="text-white/70 text-sm">
+                New here? <a href="#" class="text-pink-400 hover:text-pink-300 underline">Join the fun</a>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Floating hearts for extra gilli effect -->
+    <div class="absolute bottom-10 right-10 text-6xl animate-bounce" style="animation-delay: 0.5s;">💖</div>
+    <div class="absolute top-20 left-10 text-5xl animate-bounce" style="animation-delay: 1.2s;">💦</div>
+    
+    <script>
+        // Tailwind script already loaded
+        function init() {
+            console.log("%cBhai, yeh wala dekh ke madam ki kachchi gilli pakki ho jayegi 🔥", 
+                        "color: #ec4899; font-size: 14px; font-weight: bold;");
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
